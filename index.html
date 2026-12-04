@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HS 610610 · Indian Cotton Knitted Blouses — Trade Analytics Export Model</title>
+<style>
+  :root {
+    --bg: #f6f3eb;
+    --surface: #ffffff;
+    --surface-2: #efe9dc;
+    --navy: #14243b;
+    --navy-2: #1f3554;
+    --ink: #16202e;
+    --muted: #5a6575;
+    --accent: #c5532d;
+    --accent-soft: #fdebe4;
+    --leaf: #1b6b4c;
+    --leaf-soft: #e3f2eb;
+    --gold: #c98a1c;
+    --gold-soft: #fdf4df;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --border: #dcd3c1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.48;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header & Live Executive Hangtag */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1c3252 100%);
+    color: #fff;
+    padding: 24px 0 26px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .pill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    color: #ffd79a;
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 2.5vw, 2.2rem); line-height: 1.16; color: #fff; }
+  .hero p { color: #d1dceb; font-size: 0.93rem; margin: 8px 0 14px; max-width: 60ch; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    appearance: none; cursor: pointer;
+    border: 1.5px solid #fff; border-radius: 8px;
+    padding: 8px 14px; font-weight: 700; font-size: 0.85rem;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.35); }
+
+  /* Live Summary Card */
+  .summary {
+    background: var(--surface); color: var(--ink);
+    border: 2.5px solid var(--ink); border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .summary-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    padding-bottom: 10px; border-bottom: 2px dashed var(--border);
+  }
+  .summary-top .kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  .summary-top .title { font-size: 1.08rem; font-weight: 800; }
+  .summary-top .sub { font-size: 0.78rem; color: var(--muted); }
+  .badge-circle {
+    flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%;
+    border: 2px solid var(--leaf); background: var(--leaf-soft); color: var(--leaf);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.62rem; font-weight: 800; line-height: 1.15;
+    transform: rotate(-8deg);
+  }
+  .sum-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .sc {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+  }
+  .sc .lbl { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .sc .val { font-size: 0.98rem; font-weight: 800; margin-top: 2px; }
+  .good { color: var(--leaf) !important; }
+  .bad { color: var(--bad) !important; }
+  .warn { color: var(--gold) !important; }
+
+  /* Tabs */
+  main { padding: 20px 0 44px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    appearance: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface); color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 999px;
+    padding: 7px 14px; font-size: 0.87rem; font-weight: 700;
+  }
+  .tab .n {
+    width: 21px; height: 21px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gold-soft); border: 1.5px solid var(--ink); font-size: 0.75rem; font-weight: 800;
+  }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .tab[aria-selected="true"] .n { background: var(--accent); color: #fff; border-color: #fff; }
+
+  .panel { display: none; }
+  .panel.on { display: block; animation: fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .card {
+    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius);
+    padding: 18px; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .card.sun { background: var(--gold-soft); }
+  .card.leaf { background: var(--leaf-soft); }
+  .card.accent { background: var(--accent-soft); }
+  .card h2 { font-size: 1.12rem; color: var(--navy); }
+  .card h3 { font-size: 0.98rem; color: var(--navy); }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+
+  /* HS Ladder */
+  .ladder { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .rung {
+    background: var(--bg); border: 1px solid var(--border); border-left: 5px solid var(--navy);
+    border-radius: 8px; padding: 8px 11px; font-size: 0.88rem;
+  }
+  .rung.r2 { margin-left: 14px; border-left-color: #355d93; }
+  .rung.r3 { margin-left: 28px; border-left-color: var(--accent); background: var(--accent-soft); }
+  .rung.r4 { margin-left: 42px; border-left-color: var(--leaf); background: var(--leaf-soft); }
+  .rung code { background: rgba(0,0,0,0.07); padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+  .rung small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
+
+  /* Controls */
+  .ctrl { margin-bottom: 12px; }
+  .ctrl-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+  .ctrl-row { display: grid; grid-template-columns: 1fr 90px; gap: 10px; align-items: center; }
+  input[type="range"] { width: 100%; accent-color: var(--leaf); cursor: pointer; }
+  input[type="number"], select {
+    width: 100%; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 6px;
+    font-weight: 700; font-size: 0.86rem; background: #fff; color: var(--ink);
+  }
+  input[type="number"] { text-align: right; }
+
+  /* KPI tiles inside panels */
+  .kpis { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .kpi {
+    flex: 1 1 135px; background: var(--surface); border: 1.5px solid var(--ink);
+    border-radius: 10px; padding: 9px 12px;
+  }
+  .kpi .l { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi .v { font-size: 1.24rem; font-weight: 800; margin-top: 2px; }
+
+  /* Pills & Meters */
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .pill {
+    appearance: none; cursor: pointer;
+    border: 1.8px solid var(--ink); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 6px 12px; font-weight: 700; font-size: 0.83rem;
+  }
+  .pill.active { background: var(--navy); color: #fff; }
+  .meter { height: 13px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+  .meter > s { display: block; height: 100%; background: var(--leaf); text-decoration: none; transition: width 0.2s ease; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-size: 0.75rem; text-transform: uppercase; font-weight: 800; border-bottom: 2px solid var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.win td { background: var(--leaf-soft); font-weight: 700; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+  .t-good { background: var(--leaf-soft); color: var(--leaf); border: 1px solid var(--leaf); }
+  .t-warn { background: var(--gold-soft); color: #8c5a00; border: 1px solid var(--gold); }
+  .t-bad { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+
+  /* Bars */
+  .bars { display: flex; flex-direction: column; gap: 9px; }
+  .bar-r { display: grid; grid-template-columns: 108px 1fr 52px; gap: 8px; align-items: center; font-weight: 700; font-size: 0.86rem; }
+  .bar-t { background: var(--surface-2); border: 1.5px solid var(--ink); border-radius: 999px; height: 18px; overflow: hidden; }
+  .bar-f { display: block; height: 100%; background: #6b84a6; transition: width 0.2s ease; }
+  .bar-f.w { background: var(--leaf); }
+
+  /* Callout & Checklist */
+  .note { background: var(--surface-2); border-left: 4px solid var(--accent); padding: 9px 11px; border-radius: 6px; font-size: 0.84rem; margin-top: 10px; }
+  .chks { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 7px; }
+  .chks label {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; cursor: pointer;
+    background: var(--bg); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .chks input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--leaf); flex-shrink: 0; }
+
+  /* SVG Charts */
+  .svg-box { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  svg.chart { width: 100%; height: auto; display: block; }
+
+  footer { border-top: 2px solid var(--border); padding: 16px 0 26px; font-size: 0.8rem; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .sum-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    .tabs, .hero-btns { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill-tag">Trade Analytics Capstone · Sessions 1–11 · HS 610610</span>
+      <h1>Women's Cotton Knitted Blouses: Interactive Export Business Model</h1>
+      <p>
+        Built from your 40+ downloaded <strong>ITC Trade Map (2025)</strong> datasets &amp; <strong>ITC MacMap (2026)</strong> filings, integrating course frameworks across Mirror Data Audits, Destination/Supplier HHI, Balassa &amp; Bilateral RCA, Export Priority Matrix, ESI, GL-IIT, and GVC Smile Curve upgrading.
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" id="reset" type="button">Reset to baseline plan</button>
+        <button class="btn btn-ghost" onclick="window.print()" type="button">Print / Save PDF brief</button>
+      </div>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <div class="summary-top">
+        <div>
+          <div class="kicker">Live Export Decision Hangtag · Year 1</div>
+          <div class="title">Tiruppur Combed Cotton Knit Blouses</div>
+          <div class="sub">HS 610610 · ~180 g/pc · GL-IIT = 0.096 (One-Way Exporter)</div>
+        </div>
+        <div class="badge-circle">HS<br>610610<br>INDIA</div>
+      </div>
+      <div class="sum-grid">
+        <div class="sc"><div class="lbl">Chosen market</div><div class="val good" id="lMkt">Japan</div></div>
+        <div class="sc"><div class="lbl">Priority cell</div><div class="val" id="lCell">P1 Untapped</div></div>
+        <div class="sc"><div class="lbl">RCA · Price vs mkt</div><div class="val" id="lEdge">2.47 · 1.30×</div></div>
+        <div class="sc"><div class="lbl">Year 1 volume</div><div class="val" id="lVol">57,600 pcs</div></div>
+        <div class="sc"><div class="lbl">Export revenue</div><div class="val" id="lRev">$316,800</div></div>
+        <div class="sc"><div class="lbl">Base profit</div><div class="val good" id="lProf">₹32.2 lakh</div></div>
+        <div class="sc"><div class="lbl">Break-even</div><div class="val" id="lBe">24,615 pcs</div></div>
+        <div class="sc"><div class="lbl">Worst-case profit</div><div class="val bad" id="lWorst">-₹3.5 lakh</div></div>
+      </div>
+      <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--muted);">
+        <span>Border &amp; Compliance Readiness: <strong id="lReady" style="color:var(--ink);">0%</strong></span>
+        <span>India Dest. HHI (610610): <strong id="lHhi">0.394 → 0.382</strong></span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Six export model steps">
+    <button class="tab" role="tab" aria-selected="true" data-tab="product"><span class="n">1</span> Product, GVC &amp; Mirror Audit</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="edge"><span class="n">2</span> Edge, Priority Matrix &amp; Rivals</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="markets"><span class="n">3</span> Market Scorecard &amp; HHI</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="volume"><span class="n">4</span> Sizing &amp; 10-Market Explorer</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="money"><span class="n">5</span> Unit Economics &amp; Break-Even</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="access"><span class="n">6</span> MacMap Access, Route &amp; Risk</button>
+  </nav>
+
+  <!-- STEP 1: PRODUCT, GVC & MIRROR AUDIT -->
+  <section class="panel on" id="p-product" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>1A · Product Address &amp; Course Diagnostics</h2>
+        <div class="ladder">
+          <div class="rung"><code>61</code> Articles of apparel &amp; clothing accessories, knitted or crocheted <small>Chapter (2-digit)</small></div>
+          <div class="rung r2"><code>6106</code> Women's or girls' blouses, shirts &amp; shirt-blouses, knitted/crocheted <small>Heading (4-digit)</small></div>
+          <div class="rung r3"><code>610610</code> Of cotton (excl. T-shirts, singlets &amp; vests of HS 6109) <small>Subheading (6-digit · identical globally)</small></div>
+          <div class="rung r4"><code>610610010 / 011</code> (JP) · <code>61061000</code> (US/CA) · <code>6106100000</code> (UK/EU) <small>National Tariff Lines (MacMap 2026; India 8-digit Trade Map NTL gated in MAT Pro)</small></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Grubel-Lloyd IIT (2025)</div><div class="v">0.096</div><div class="muted">X $102.0M vs M $5.1M → One-way</div></div>
+          <div class="kpi"><div class="l">Dest. HHI (India 610610)</div><div class="v">0.394</div><div class="muted">US+UK+DE = 63.3% of exports</div></div>
+          <div class="kpi"><div class="l">2025 Tiruppur Shock Lesson</div><div class="v warn">40% US</div><div class="muted">50% tariff shock → diversify now</div></div>
+        </div>
+      </div>
+
+      <div class="card sun">
+        <h2>1B · Apparel Value Chain &amp; Smile Curve (Sessions 9–11)</h2>
+        <p class="muted">Unlike import-dependent Bangladesh, Tiruppur captures domestic cotton, yarn spinning, knitting, dyeing, and stitching—yet pure CMT assembly sits at the bottom of the Smile Curve.</p>
+        <div class="svg-box">
+          <svg class="chart" viewBox="0 0 520 205" aria-label="Apparel GVC Smile Curve">
+            <path d="M 35 45 Q 260 225 485 45" fill="none" stroke="#14243b" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="35" y1="168" x2="485" y2="168" stroke="#dcd3c1" stroke-dasharray="4 4"/>
+            <circle cx="55" cy="64" r="7" fill="#1b6b4c"/><text x="35" y="28" font-size="11" font-weight="700" fill="#1b6b4c">R&amp;D / Combed Yarn</text><text x="35" y="42" font-size="10" fill="#5a6575">MCU-5 Cotton &amp; Eco-Dye</text>
+            <circle cx="155" cy="118" r="7" fill="#c98a1c"/><text x="108" y="103" font-size="11" font-weight="700" fill="#8c5a00">Knitting &amp; Compliance</text>
+            <circle cx="260" cy="136" r="8" fill="#c5532d"/><text x="205" y="156" font-size="11" font-weight="700" fill="#c5532d">CMT Assembly ($3.88/pc)</text><text x="200" y="185" font-size="10" fill="#5a6575">Thin margin · Bangladesh price war</text>
+            <circle cx="385" cy="108" r="7" fill="#1b6b4c"/><text x="325" y="92" font-size="11" font-weight="700" fill="#1b6b4c">JIS Spec &amp; CEPA 0% Entry</text>
+            <circle cx="465" cy="62" r="8" fill="#1b6b4c"/><text x="372" y="28" font-size="11" font-weight="700" fill="#1b6b4c">Target ($5.50+ FOB)</text><text x="368" y="42" font-size="10" fill="#5a6575">Value-added Japan/EU Retail</text>
+          </svg>
+        </div>
+        <div class="note">
+          <strong>Strategic Upgrade:</strong> Climb both wings of the Smile Curve—offer <strong>organic/combed cotton fabric + OEKO-TEX/JIS L 0001 compliance</strong> at <strong>$5.50/pc FOB</strong> rather than fighting Bangladesh at $3.50/pc basic CMT.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>1C · Session 1 Mirror Data Audit across All 10 Downloaded Markets (2025, Trade Map)</h3>
+      <p class="muted">Per Session 1 ("Handle with Care"), importer customs data is our default market-sizing baseline because it reflects goods cleared into the destination and captures finer HS-8/10 classification. Watch the <strong>Rotterdam Effect</strong> in the Netherlands!</p>
+      <div class="tbl-wrap">
+        <table id="mirrorTbl">
+          <thead>
+            <tr>
+              <th>Importing Market</th>
+              <th class="num">India Direct Exports</th>
+              <th class="num">Partner Mirror Imports</th>
+              <th class="num">Gap (Mirror ÷ Direct)</th>
+              <th class="num">Direct UV</th>
+              <th class="num">Mirror UV</th>
+              <th>Session 1 Analytical Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: EDGE, PRIORITY MATRIX & RIVALS -->
+  <section class="panel" id="p-edge" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>2A · Balassa RCA &amp; Hinloopen–van Marrewijk Band</h2>
+        <p class="muted">RCA = India's share of world HS 610610 exports ÷ India's share of all world merchandise exports (2025).</p>
+        <div class="ctrl">
+          <div class="ctrl-hd"><label for="shP">India's share of world HS 610610 exports (%)</label><span class="muted">101,990 / 2,354,636 k$</span></div>
+          <div class="ctrl-row"><input id="shP" type="range" min="0.5" max="15" step="0.01" value="4.33" /><input id="shPn" type="number" min="0.5" max="15" step="0.01" value="4.33" /></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-hd"><label for="shW">India's share of all world exports (%)</label><span class="muted">446.55B / 25,470.87B $</span></div>
+          <div class="ctrl-row"><input id="shW" type="range" min="0.5" max="5" step="0.01" value="1.75" /><input id="shWn" type="number" min="0.5" max="5" step="0.01" value="1.75" /></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Formula</div><div class="v" id="rcaSum" style="font-size:1rem;">4.33% ÷ 1.75%</div></div>
+          <div class="kpi"><div class="l">Global RCA (GRCA)</div><div class="v good" id="rca">2.47</div><div class="muted" id="rcaBand">Medium (2–4 band)</div></div>
+        </div>
+        <div class="note">
+          <strong>Course Band (Hinloopen &amp; van Marrewijk, 2001):</strong> &lt;1 No advantage · 1–2 Weak · <strong>2–4 Medium (India = 2.47)</strong> · &gt;4 Strong. Note: Bangladesh's apparel RCA ≈ 35 signals extreme concentration risk, whereas India holds a balanced medium edge.
+        </div>
+      </div>
+
+      <div class="card leaf">
+        <h2>2B · Export Priority Matrix: Global RCA vs. Bilateral RCA (Sessions 5–6)</h2>
+        <p class="muted">GRCA &gt; 1 everywhere, so <strong>Bilateral RCA (BRCA)</strong> classifies each target market into <strong>P1 Untapped Gold</strong> vs. <strong>P2 Star / Defend</strong>:</p>
+        <div class="svg-box" style="background:#fff;">
+          <svg class="chart" id="matrixSvg" viewBox="0 0 500 230" aria-label="Export Priority Matrix GRCA vs BRCA"></svg>
+        </div>
+        <div class="note" id="matrixNote">
+          <strong>Japan = P1 Untapped Gold (GRCA 2.47, BRCA 0.76):</strong> Just like the Kanpur Shoes benchmark, India is globally competitive yet under-indexed in Japan (#2 world market, $205.4M) where 0% CEPA duty removes the barrier.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2C · Top 3 Rival Exporters, Export Similarity Index (ESI) &amp; 2026–2029 Policy Shift</h3>
+      <p class="muted">ESI = Σ min(share<sub>India,k</sub>, share<sub>rival,k</sub>) across top 20 partner markets (2025). High ESI = head-to-head competition for the same buyers.</p>
+      <div class="svg-box" style="margin-bottom:12px;">
+        <svg class="chart" viewBox="0 0 760 115" aria-label="Rival Exports and ESI Comparison">
+          <text x="10" y="24" font-size="11" font-weight="700" fill="#14243b">#1 Bangladesh ($355.5M · 15.1%)</text>
+          <rect x="235" y="13" width="320" height="14" rx="4" fill="#c5532d"/><text x="562" y="24" font-size="11" font-weight="800" fill="#c5532d">ESI = 60.8% (Closest Rival)</text>
+          <text x="10" y="54" font-size="11" font-weight="700" fill="#14243b">#2 Viet Nam ($334.6M · 14.2%)</text>
+          <rect x="235" y="43" width="196" height="14" rx="4" fill="#355d93"/><text x="438" y="54" font-size="11" font-weight="800" fill="#355d93">ESI = 37.3% (82% US-bound)</text>
+          <text x="10" y="84" font-size="11" font-weight="700" fill="#14243b">#3 Guatemala ($180.9M · 7.7%)</text>
+          <rect x="235" y="73" width="166" height="14" rx="4" fill="#c98a1c"/><text x="408" y="84" font-size="11" font-weight="800" fill="#8c5a00">ESI = 31.6% (97% US-bound)</text>
+        </svg>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Rival &amp; 2025 Rank</th><th class="num">Exports ($M)</th><th class="num">5Y Growth</th><th class="num">ESI vs India</th><th>Market &amp; 2026–2029 Policy Window</th></tr></thead>
+          <tbody>
+            <tr><td><strong>#1 Bangladesh</strong></td><td class="num">$355.5M</td><td class="num">+5%</td><td class="num"><strong>60.8%</strong></td><td>Graduates from LDC Nov 2026 (EU duty-free phases out Nov 2029 → ~12%); US Sec. 301 also hits at 29.7%.</td></tr>
+            <tr><td><strong>#2 Viet Nam</strong></td><td class="num">$334.6M</td><td class="num">+43%</td><td class="num"><strong>37.3%</strong></td><td>0% EU (EVFTA), 0% UK (CPTPP), 0% JP (RCEP/CPTPP); heavy 82.2% US concentration risk.</td></tr>
+            <tr><td><strong>#3 Guatemala</strong></td><td class="num">$180.9M</td><td class="num">+3%</td><td class="num"><strong>31.6%</strong></td><td>US nearshoring via CAFTA-DR (96.7% to US); negligible presence in Europe or Japan.</td></tr>
+            <tr><td><em>#4 China (Japan #1)</em></td><td class="num">$147.0M</td><td class="num">+18%</td><td class="num">—</td><td>Supplies <strong>55.4%</strong> of Japan ($113.8M), yet pays <strong>5.70% RCEP tariff</strong> in Japan vs India's <strong>0% CEPA</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: MARKET SCORECARD & HHI -->
+  <section class="panel" id="p-markets" role="tabpanel">
+    <div class="card" style="margin-bottom:18px;">
+      <h2>3A · Five-Market Weighted Scorecard &amp; Robustness Check</h2>
+      <div class="pills" id="presets">
+        <button class="pill active" data-w="25,20,15,25,15" type="button">Base (Balanced)</button>
+        <button class="pill" data-w="15,10,15,35,25" type="button">Access &amp; Risk-Averse</button>
+        <button class="pill" data-w="40,30,10,10,10" type="button">Growth &amp; Size-Seeker</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h3>Criterion Weights (auto-normalized to 100%)</h3>
+          <div class="ctrl"><div class="ctrl-hd"><label for="w0">Market Size (2025 Imports $M)</label><span id="w0v">25%</span></div><input id="w0" type="range" min="0" max="60" step="5" value="25" /></div>
+          <div class="ctrl"><div class="ctrl-hd"><label for="w1">5-Year Import Growth (%)</label><span id="w1v">20%</span></div><input id="w1" type="range" min="0" max="60" step="5" value="20" /></div>
+          <div class="ctrl"><div class="ctrl-hd"><label for="w2">Unit Value Tier ($/t eq.)</label><span id="w2v">15%</span></div><input id="w2" type="range" min="0" max="60" step="5" value="15" /></div>
+          <div class="ctrl"><div class="ctrl-hd"><label for="w3">MacMap Access (Duty, Remedies, NTMs)</label><span id="w3v">25%</span></div><input id="w3" type="range" min="0" max="60" step="5" value="25" /></div>
+          <div class="ctrl"><div class="ctrl-hd"><label for="w4">Route &amp; Policy Stability</label><span id="w4v">15%</span></div><input id="w4" type="range" min="0" max="60" step="5" value="15" /></div>
+        </div>
+        <div class="card leaf" style="box-shadow:none;">
+          <h3 id="winTitle">Winner: Japan (3.65 / 5.00)</h3>
+          <div class="bars" id="bars"></div>
+          <div class="note" id="robustNote">
+            <strong>Robustness Check:</strong> Japan wins 2 of 3 preset profiles (Base 3.65 &amp; Access/Risk-Averse 4.15). USA (4.00) only wins when 70% weight goes to Size+Growth while ignoring its 29.7% tariff wall.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3B · Shortlist Evidence, Supplier HHI &amp; Bilateral Priority (Trade Map 2025 + MacMap 2026)</h3>
+      <p class="muted">Supplier HHI = √(Σ share²). Notice Japan's high <strong>Supplier HHI (0.587)</strong>—55.4% from China—signals acute buyer over-dependence that India can relieve at 0% CEPA duty.</p>
+      <div class="tbl-wrap">
+        <table id="ev">
+          <thead>
+            <tr>
+              <th>Market</th><th class="num">Imports</th><th class="num">5Y Gr.</th><th class="num">Market UV</th><th class="num">IND Share</th><th class="num">Sup. HHI</th><th class="num">BRCA</th><th>MacMap Access</th><th class="num">S·G·P·A·R</th><th class="num">Score</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: VOLUME SIZING & 10-MARKET EXPLORER -->
+  <section class="panel" id="p-volume" role="tabpanel">
+    <div class="grid-2">
+      <div class="card sun">
+        <h2>4A · Bottom-Up Supply Capacity &amp; Revenue</h2>
+        <div class="ctrl">
+          <div class="ctrl-hd"><label for="upw">Weekly sewing-line output (blouses / week)</label></div>
+          <div class="ctrl-row"><input id="upw" type="range" min="200" max="5000" step="100" value="1200" /><input id="upwn" type="number" min="200" max="5000" step="100" value="1200" /></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-hd"><label for="wks">Weeks of supply per year</label><span class="muted" id="mosTxt">≈ 11.1 months</span></div>
+          <div class="ctrl-row"><input id="wks" type="range" min="12" max="52" step="1" value="48" /><input id="wksn" type="number" min="12" max="52" step="1" value="48" /></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-hd"><label for="usd">FOB export price (US$ / blouse)</label></div>
+          <div class="ctrl-row"><input id="usd" type="range" min="3.0" max="15.0" step="0.25" value="5.50" /><input id="usdn" type="number" min="3.0" max="15.0" step="0.25" value="5.50" /></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Year 1 Volume</div><div class="v" id="volSum">57,600 pcs</div><div class="muted" id="tonSum">≈ 10.4 t (~0.9× 20' FCL eq.)</div></div>
+          <div class="kpi"><div class="l">Export Revenue</div><div class="v good" id="rev">$316,800</div><div class="muted" id="revInr">≈ ₹2.69 crore</div></div>
+        </div>
+      </div>
+
+      <div class="card leaf">
+        <h2>4B · Top-Down Sanity Check: <span id="tdMktName">Japan</span></h2>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td>Total HS 610610 imports (2025)</td><td class="num"><strong id="tdImp">$205.43 M</strong></td></tr>
+              <tr><td>India's current mirror share &amp; value</td><td class="num"><strong id="tdInd">2.09% ($4.30 M)</strong></td></tr>
+              <tr><td>Your Year 1 target revenue</td><td class="num"><strong id="tdPlan">$0.317 M</strong></td></tr>
+              <tr><td>Share of total target market</td><td class="num"><strong id="tdMktPct">0.15%</strong></td></tr>
+              <tr><td>Share of India's exports to market</td><td class="num"><strong id="tdIndPct">7.37%</strong></td></tr>
+              <tr><td>Portfolio effect on India Dest. HHI</td><td class="num"><strong id="hhiShift">0.394 → 0.382</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="ctrl-hd"><span>Capture vs. India's current <span id="tdMktShort">Japan</span> exports</span><strong id="tdShareLbl">7.4%</strong></div>
+          <div class="meter"><s id="shareBar" style="width:15%;"></s></div>
+        </div>
+        <div class="note" id="shareTxt">Realistic entry size: 7.4% of India's Japan volume.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4C · Downloaded 10-Market Trade Map Explorer (2021–2025 Trend &amp; Top Suppliers)</h3>
+      <p class="muted">Select any of the 10 importing markets from your downloaded Trade Map Excel files to inspect its 5-year import trajectory and India's competitive standing.</p>
+      <div class="ctrl-row" style="grid-template-columns: 280px 1fr; margin-bottom:12px;">
+        <select id="expSel" aria-label="Select downloaded market"></select>
+        <div id="expMeta" class="muted" style="font-weight:600;"></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="svg-box"><svg class="chart" id="trendSvg" viewBox="0 0 460 175" aria-label="2021-2025 Import Trend"></svg></div>
+        <div class="tbl-wrap"><table id="expSupTbl"><thead><tr><th>Top Suppliers (2025)</th><th class="num">Imports ($M)</th><th class="num">Share</th><th class="num">Unit Value</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: UNIT ECONOMICS & BREAK-EVEN -->
+  <section class="panel" id="p-money" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>5A · Per-Blouse Cost Structure (₹) &amp; Fixed Overhead</h2>
+        <div class="ctrl"><div class="ctrl-hd"><label for="c0">Combed cotton knit fabric &amp; yarn (180g)</label></div><div class="ctrl-row"><input id="c0" type="range" min="50" max="400" step="5" value="165" /><input id="c0n" type="number" min="50" max="400" step="5" value="165" /></div></div>
+        <div class="ctrl"><div class="ctrl-hd"><label for="c1">Cut-make-trim (CMT labor, threads, trims)</label></div><div class="ctrl-row"><input id="c1" type="range" min="40" max="300" step="5" value="105" /><input id="c1n" type="number" min="40" max="300" step="5" value="105" /></div></div>
+        <div class="ctrl"><div class="ctrl-hd"><label for="c2">Washing, finishing &amp; JIS/EU packaging</label></div><div class="ctrl-row"><input id="c2" type="range" min="10" max="150" step="5" value="45" /><input id="c2n" type="number" min="10" max="150" step="5" value="45" /></div></div>
+        <div class="ctrl"><div class="ctrl-hd"><label for="c3">Inland haulage (Tiruppur→Port) &amp; FOB</label></div><div class="ctrl-row"><input id="c3" type="range" min="10" max="120" step="5" value="30" /><input id="c3n" type="number" min="10" max="120" step="5" value="30" /></div></div>
+        <div class="ctrl"><div class="ctrl-hd"><label for="c4">Lab testing (METI/REACH) &amp; risk buffer</label></div><div class="ctrl-row"><input id="c4" type="range" min="0" max="100" step="5" value="25" /><input id="c4n" type="number" min="0" max="100" step="5" value="25" /></div></div>
+        <div class="grid-2" style="margin-bottom:0; gap:12px;">
+          <div class="ctrl" style="margin-bottom:0;"><div class="ctrl-hd"><label for="fx">Exchange rate (₹ / US$)</label></div><input id="fx" type="number" min="75" max="98" step="0.5" value="85.0" /></div>
+          <div class="ctrl" style="margin-bottom:0;"><div class="ctrl-hd"><label for="fixed">Annual fixed costs (₹ lakh)</label></div><div class="ctrl-row"><input id="fixed" type="range" min="5" max="60" step="1" value="24" /><input id="fixedn" type="number" min="5" max="60" step="1" value="24" /></div></div>
+        </div>
+      </div>
+
+      <div class="card leaf">
+        <h2>5B · Break-Even Chart &amp; Unit Margin</h2>
+        <div class="svg-box" style="background:#fff; margin-bottom:10px;">
+          <svg class="chart" id="beSvg" viewBox="0 0 480 185" aria-label="Break-Even Profit Volume Chart"></svg>
+        </div>
+        <div class="kpis" style="margin-top:6px;">
+          <div class="kpi"><div class="l">FOB − Var. Cost = Margin</div><div class="v" id="marginLine" style="font-size:1.05rem;">₹467.5 − ₹370 = ₹97.5</div></div>
+          <div class="kpi"><div class="l">Break-Even</div><div class="v" id="be">24,615 pcs</div><div class="muted" id="bePct">42.7% of plan</div></div>
+          <div class="kpi"><div class="l">Base Year 1 Profit</div><div class="v good" id="baseProf">₹32.16 L</div><div class="muted" id="rosPct">12.0% net margin</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5C · Stress Test: Base Plan vs. Two Pessimistic Scenarios</h3>
+      <div class="tbl-wrap">
+        <table id="stress">
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th class="num">Base Plan</th>
+              <th class="num">Pessimistic 1: Cotton Yarn +12% &amp; Price Squeeze (-10% vol, -₹43 margin)</th>
+              <th class="num">Pessimistic 2: Lot Rejection / Air-Freight Penalty (-25% vol, -₹50 margin)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: MACMAP ACCESS, ROUTE & RISK -->
+  <section class="panel" id="p-access" role="tabpanel">
+    <div class="card">
+      <h2>6 · Market Access (MacMap 2026), Logistics &amp; Readiness</h2>
+      <div class="pills" id="mkBtns">
+        <button class="pill active" data-mk="jp" type="button">Japan (Primary)</button>
+        <button class="pill" data-mk="us" type="button">United States</button>
+        <button class="pill" data-mk="de" type="button">Germany (EU)</button>
+        <button class="pill" data-mk="uk" type="button">United Kingdom</button>
+        <button class="pill" data-mk="ca" type="button">Canada</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div id="accBox"></div>
+        <div class="card sun" style="box-shadow:none;">
+          <h3>Border &amp; Shipment Readiness Checklist</h3>
+          <div class="ctrl-hd"><span>Export compliance progress</span><strong id="readyTxt">0% (0 / 8)</strong></div>
+          <div class="meter"><s id="readyBar" style="width:0%;"></s></div>
+          <ul class="chks">
+            <li><label><input type="checkbox" class="rchk" /> IEC, GST &amp; AEPC / TEXPROCIL exporter registration active</label></li>
+            <li><label><input type="checkbox" class="rchk" /> India–Japan CEPA / GSP Certificate of Origin (DGFT e-CoO) verified</label></li>
+            <li><label><input type="checkbox" class="rchk" /> Lab test passed (Japan Harmful Substances / EU REACH / US CPSC)</label></li>
+            <li><label><input type="checkbox" class="rchk" /> Target-language fiber &amp; care labels printed (JIS L 0001 / EU 1007 / FTC)</label></li>
+            <li><label><input type="checkbox" class="rchk" /> 100% needle-detection &amp; AQL 1.5 pre-shipment inspection booked</label></li>
+            <li><label><input type="checkbox" class="rchk" /> Confirmed PO with irrevocable LC / 30% advance payment terms</label></li>
+            <li><label><input type="checkbox" class="rchk" /> Ocean slot booked (Tiruppur ICD → Chennai/Thoothukudi → Tokyo/Hamburg)</label></li>
+            <li><label><input type="checkbox" class="rchk" /> ECGC credit &amp; marine cargo/rejection insurance bound</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Sources &amp; Course Frameworks:</strong> 2025 bilateral trade flows, growth, unit values, RCA, BRCA, HHI, ESI, and GL-IIT from <strong>ITC Trade Map (2025)</strong>; MFN/preferential tariffs, Section 301 remedies, and NTM filings from <strong>ITC MacMap (2026)</strong>. Frameworks aligned with Trade Analytics Sessions 1–11.
+  </div>
+</footer>
+
+<script>
+const MARKETS = [
+  {
+    id: "jp", name: "Japan", short: "Japan",
+    importsM: 205.43, growth5y: -14, uvText: "$23,510/t", uvNum: 23510, indiaShare: 2.09, indiaValM: 4.30,
+    directValM: 1.07, mirrorRatio: "4.0×", supHhi: 0.587, brca: 0.76, prio: "P1 Untapped",
+    accessSummary: "0% CEPA (vs 9.1%); 3 NTMs", routeSummary: "14d Malacca; low risk",
+    scores: [4, 1, 3, 5, 5],
+    tariffIndia: { mfn: "9.10%", pref: "0.00% (India–Japan CEPA)", remedies: "None (0)", ntms: "3 (METI, NTM Yr 2016)" },
+    rivals: [
+      { name: "Bangladesh (#3, 10.3%)", mfn: "9.10%", pref: "0.00% (LDC)", rem: "None" },
+      { name: "Viet Nam (#2, 14.9%)", mfn: "9.10%", pref: "0.00% (CPTPP/RCEP/AJCEP)", rem: "None" },
+      { name: "China (#1, 55.4%)", mfn: "9.10%", pref: "5.70% (RCEP)", rem: "None" }
+    ],
+    top3Ntms: [
+      "<strong>SPS / Chemical (B220):</strong> Act on Control of Household Products Containing Harmful Substances — strict limits on formaldehyde (&lt;75 ppm) &amp; azo dyes.",
+      "<strong>TBT Labelling (B310):</strong> Household Goods Quality Labeling Act (METI Art. 3) — mandatory Japanese fiber %, JIS L 0001 care symbols &amp; importer name.",
+      "<strong>Safety &amp; CEPA Origin (B700/RoO):</strong> Importer substance compliance + DGFT e-CoO (India–Japan CEPA) to claim 0% duty."
+    ],
+    routePlan: "<strong>Route:</strong> Tiruppur ICD → Chennai/Thoothukudi → Tokyo/Yokohama (12–16d via Malacca, avoids Red Sea; BLR/MAA→NRT air backup). <strong>Plan:</strong> 100% needle check + AQL 1.5 inspection; pre-qualify Germany/UK as EU backup."
+  },
+  {
+    id: "us", name: "United States", short: "USA",
+    importsM: 1382.19, growth5y: 65, uvText: "$21,344/t", uvNum: 21344, indiaShare: 10.75, indiaValM: 148.53,
+    directValM: 31.01, mirrorRatio: "4.8×", supHhi: 0.398, brca: 1.47, prio: "P2 Defend",
+    accessSummary: "19.7%+10% Sec.301; 17 NTMs", routeSummary: "28d sea; Sec.301 shock",
+    scores: [5, 5, 2, 1, 2],
+    tariffIndia: { mfn: "19.70%", pref: "None (29.70% w/ Sec. 301)", remedies: "Yes — 10% Sec. 301 Forced Labor Duty (eff. 24/07/2026)", ntms: "17 (11 product + 6 all-goods)" },
+    rivals: [
+      { name: "Viet Nam (#1, 33.3%)", mfn: "19.70%", pref: "None", rem: "Yes — 10% Sec. 301" },
+      { name: "Bangladesh (#7, 4.5%)", mfn: "19.70%", pref: "None", rem: "Yes — 10% Sec. 301" },
+      { name: "China (#8, 3.1%)", mfn: "19.70%", pref: "None", rem: "Yes — 1974 + 2026 Sec. 301" }
+    ],
+    top3Ntms: [
+      "<strong>TBT Labelling (B310/B600):</strong> FTC 16 CFR Part 303 (fiber content &amp; RN) + Part 423 (permanent care labels).",
+      "<strong>Flammability &amp; Testing (B700/B820):</strong> CPSC 16 CFR Part 1610/1611 apparel flammability standards.",
+      "<strong>Restricted Substances &amp; Traceability (B220/B850):</strong> CPSC Part 1303 lead limits + strict cotton origin traceability under Sec. 301."
+    ],
+    routePlan: "<strong>Route:</strong> Tuticorin/Nhava Sheva → US East/West Coast (24–32d sea). <strong>Plan:</strong> 29.7% total tariff + Sec. 301 compliance burden makes US unsuitable for Year 1 primary entry; serve only high-margin $6.50+ embellished niche orders."
+  },
+  {
+    id: "de", name: "Germany", short: "Germany",
+    importsM: 171.40, growth5y: 0, uvText: "$31,084/t", uvNum: 31084, indiaShare: 11.45, indiaValM: 19.63,
+    directValM: 16.40, mirrorRatio: "1.2×", supHhi: 0.397, brca: 6.32, prio: "P2 Scale Up",
+    accessSummary: "9.6% GSP (rivals 0%); 6 NTMs", routeSummary: "26d Suez/Cape detour",
+    scores: [3, 2, 5, 3, 3],
+    tariffIndia: { mfn: "12.00%", pref: "9.60% (EU GSP; FTA Jan 2026 -> 0%)", remedies: "None (0)", ntms: "6 (EU Access2Markets 2026)" },
+    rivals: [
+      { name: "Bangladesh (#1, 32.7%)", mfn: "12.00%", pref: "0.00% (EBA; ends 2029)", rem: "None" },
+      { name: "Viet Nam (#5, 4.7%)", mfn: "12.00%", pref: "0.00% (EVFTA)", rem: "None" },
+      { name: "China (#4, 10.5%)", mfn: "12.00%", pref: "None (12.00%)", rem: "None" }
+    ],
+    top3Ntms: [
+      "<strong>REACH Chemicals (B220):</strong> Reg. 1907/2006 Annex XVII (2025 formaldehyde, PFHxA &amp; microplastic limits; azo dye ban).",
+      "<strong>Fibre Labelling (B310/B820):</strong> Reg. (EU) 1007/2011 textile naming in German + Reg. 2019/1020 market surveillance.",
+      "<strong>Conformity &amp; Origin (B700/B830/B840):</strong> EU product safety checks + REX statement for 9.6% GSP."
+    ],
+    routePlan: "<strong>Route:</strong> Nhava Sheva/Tuticorin → Hamburg (22–30d via Suez/Cape). <strong>Plan:</strong> #1 secondary diversification hub—highest UV ($31.1k/t) and India–EU FTA (Jan 2026) will erase Bangladesh's 9.6-pt duty advantage once implemented."
+  },
+  {
+    id: "uk", name: "United Kingdom", short: "UK",
+    importsM: 89.66, growth5y: 3, uvText: "$22,635/t", uvNum: 22635, indiaShare: 24.32, indiaValM: 21.80,
+    directValM: 17.11, mirrorRatio: "1.3×", supHhi: 0.439, brca: 5.44, prio: "P2 Defend",
+    accessSummary: "9.6% DCTS (rivals 0%); 0 NTMs", routeSummary: "24d Suez/Cape detour",
+    scores: [2, 3, 2, 4, 3],
+    tariffIndia: { mfn: "12.00%", pref: "9.60% (UK DCTS Standard)", remedies: "None (0)", ntms: "0 in MacMap (UK REACH applies)" },
+    rivals: [
+      { name: "Bangladesh (#1, 32.1%)", mfn: "12.00%", pref: "0.00% (DCTS Comp.)", rem: "None" },
+      { name: "Viet Nam (#8, 1.7%)", mfn: "12.00%", pref: "0.00% (UK-VN FTA)", rem: "None" },
+      { name: "China (#4, 9.8%)", mfn: "12.00%", pref: "None (12.00%)", rem: "None" }
+    ],
+    top3Ntms: [
+      "<strong>UK REACH:</strong> Restrictions on carcinogenic AZO dyes, nickel fasteners &amp; restricted finishes.",
+      "<strong>UK Textile Labelling:</strong> Mandatory English fibre composition &amp; care instructions.",
+      "<strong>DCTS Origin Declaration:</strong> Required to claim 9.6% vs 12.0% MFN."
+    ],
+    routePlan: "<strong>Route:</strong> Tuticorin/Chennai → Felixstowe (20–28d sea). <strong>Plan:</strong> Proven #2 supplier base (24.3% share) — secondary fallback alongside Germany."
+  },
+  {
+    id: "ca", name: "Canada", short: "Canada",
+    importsM: 63.55, growth5y: 22, uvText: "$6.11/pc (~$27.5k/t)", uvNum: 27500, indiaShare: 6.60, indiaValM: 4.19,
+    directValM: 1.69, mirrorRatio: "2.5×", supHhi: 0.368, brca: 1.64, prio: "P2 Scale Up",
+    accessSummary: "18.0% MFN (no pref); 14 NTMs", routeSummary: "28d trans-oceanic",
+    scores: [1, 4, 4, 2, 3],
+    tariffIndia: { mfn: "18.00%", pref: "None (18.00% MFN)", remedies: "None (0)", ntms: "14 (Overview) / 13 (Reg. Req.)" },
+    rivals: [
+      { name: "Viet Nam (#1, 26.9%)", mfn: "18.00%", pref: "0.00% (CPTPP)", rem: "None" },
+      { name: "Bangladesh (#6, 4.7%)", mfn: "18.00%", pref: "0.00% (LDC)", rem: "None" },
+      { name: "China (#3, 12.5%)", mfn: "18.00%", pref: "None (18.00%)", rem: "None" }
+    ],
+    top3Ntms: [
+      "<strong>Bilingual Labelling (B310):</strong> Textile Labelling Act — mandatory English &amp; French content + CA ID.",
+      "<strong>Flammability (B600/B700):</strong> Canada Consumer Product Safety Act apparel standards.",
+      "<strong>Testing &amp; Inspection (B810+):</strong> Restricted substances &amp; drawstring/lead rules."
+    ],
+    routePlan: "<strong>Route:</strong> Chennai/Nhava Sheva → Vancouver/Halifax (24–32d). <strong>Plan:</strong> Fast +22% 5Y growth, yet 18% MFN puts India behind 0%-duty Vietnam &amp; Bangladesh."
+  }
+];
+
+const TEN_MARKETS = [
+  { name: "United States", directM: 31.01, mirrorM: 148.53, dUV: "$6.33/pc", mUV: "$27,259/t", diag: "CIF + HS-6/8 classification asymmetry (US HS-10 captures cotton knit tops)", trend: [205.61, 375.50, 623.24, 1225.60, 1382.19], top: [["Viet Nam","$460.2M","33.3%","$20.0k/t"],["India","$148.5M","10.7%","$27.3k/t"],["Guatemala","$147.4M","10.7%","$24.8k/t"]] },
+  { name: "Japan", directM: 1.07, mirrorM: 4.30, dUV: "$3.88/pc", mUV: "$24,724/t", diag: "Classification asymmetry + indirect consolidation; rebounded +9.1% in 2025 while India grew +29% 5Y", trend: [361.55, 269.68, 204.35, 188.36, 205.43], top: [["China","$113.8M","55.4%","$23.2k/t"],["Viet Nam","$30.7M","14.9%","$27.3k/t"],["Bangladesh","$21.2M","10.3%","$16.3k/t"],["India (#8)","$4.3M","2.1%","$24.7k/t"]] },
+  { name: "Germany", directM: 16.40, mirrorM: 19.63, dUV: "$3.96/pc", mUV: "$26,893/t", diag: "Normal ~20% CIF uplift + Rotterdam spillover from NL shipping bills", trend: [153.96, 176.91, 146.99, 141.99, 171.40], top: [["Bangladesh","$56.0M","32.7%","$20.5k/t"],["Türkiye","$24.2M","14.1%","$30.5k/t"],["India (#3)","$19.6M","11.5%","$26.9k/t"]] },
+  { name: "United Kingdom", directM: 17.11, mirrorM: 21.80, dUV: "$3.84/pc", mUV: "$22,972/t", diag: "Normal ~27% CIF uplift; tight India–UK direct match", trend: [72.07, 83.66, 65.16, 71.40, 89.66], top: [["Bangladesh","$28.8M","32.1%","$15.8k/t"],["India (#2)","$21.8M","24.3%","$23.0k/t"],["Türkiye","$11.9M","13.3%","$33.7k/t"]] },
+  { name: "France", directM: 2.07, mirrorM: 7.62, dUV: "$4.86/pc", mUV: "$24,098/t", diag: "EU intra-hub re-routing (Rotterdam/Antwerp) &amp; HS reclassification", trend: [72.62, 78.25, 77.26, 76.56, 87.62], top: [["Bangladesh","$23.2M","26.4%","$16.1k/t"],["Italy","$15.7M","18.0%","$55.8k/t"],["China","$12.6M","14.4%","$35.6k/t"],["India (#4)","$7.6M","8.7%","$24.1k/t"]] },
+  { name: "Poland", directM: 5.30, mirrorM: 4.55, dUV: "$2.16/pc", mUV: "$22,540/t", diag: "Close match (0.9×); low-UV volume basics", trend: [61.89, 66.08, 62.58, 77.15, 82.40], top: [["Bangladesh","$33.3M","40.4%","$15.6k/t"],["Türkiye","$15.9M","19.3%","$31.3k/t"],["China","$11.9M","14.4%","$31.7k/t"],["India (#5)","$4.6M","5.5%","$22.5k/t"]] },
+  { name: "Canada", directM: 1.69, mirrorM: 4.19, dUV: "$5.47/pc", mUV: "$5.76/pc", diag: "CIF + US transshipment/classification differences (2.5×)", trend: [26.26, 34.01, 29.27, 41.52, 63.55], top: [["Viet Nam","$17.1M","26.9%","$6.85/pc"],["Cambodia","$11.4M","17.9%","$5.47/pc"],["China","$7.9M","12.5%","$6.07/pc"],["India (#4)","$4.2M","6.6%","$5.76/pc"]] },
+  { name: "Spain", directM: 2.42, mirrorM: 4.21, dUV: "$5.78/pc", mUV: "$24,759/t", diag: "CIF + EU hub clearance (1.7×)", trend: [48.74, 49.07, 50.29, 46.00, 60.34], top: [["Bangladesh","$21.1M","35.0%","$12.8k/t"],["Türkiye","$6.2M","10.3%","$24.6k/t"],["China","$5.4M","9.0%","$32.7k/t"],["India (#5)","$4.2M","7.0%","$24.8k/t"]] },
+  { name: "Netherlands", directM: 5.43, mirrorM: 1.79, dUV: "$4.99/pc", mUV: "$29,783/t", diag: "ROTTERDAM EFFECT (0.3×): Goods billed to Rotterdam port enter Germany/EU!", trend: [43.31, 43.87, 44.34, 44.92, 56.03], top: [["Germany","$12.6M","22.5%","$51.5k/t"],["Bangladesh","$7.3M","13.1%","$18.9k/t"],["China","$4.7M","8.5%","$28.7k/t"],["India (#9)","$1.8M","3.2%","$29.8k/t"]] },
+  { name: "Hong Kong", directM: 0.52, mirrorM: 0.46, dUV: "~$4.3/pc", mUV: "$10.29/pc", diag: "Re-export hub (Sup. HHI 0.707; 69.6% China); close mirror match (0.9×)", trend: [92.34, 84.59, 90.15, 311.12, 129.00], top: [["China","$89.8M","69.6%","$8.34/pc"],["Korea","$11.4M","8.9%","$4.25/pc"],["Italy","$8.7M","6.7%","$148/pc"],["India","$0.46M","0.4%","$10.3/pc"]] }
+];
+
+const DEFAULTS = { shP: 4.33, shW: 1.75, w: [25, 20, 15, 25, 15], upw: 1200, wks: 48, usd: 5.50, c: [165, 105, 45, 30, 25], fx: 85.0, fixed: 24, mk: "jp" };
+const $ = id => document.getElementById(id);
+const fmtInt = n => Math.round(n).toLocaleString("en-IN");
+const fmtUSD = n => "$" + Math.round(n).toLocaleString("en-US");
+const fmtLakh = v => `${v < 0 ? "-" : ""}₹${Math.abs(v).toFixed(1)} lakh`;
+const fmtLakh2 = v => `${v < 0 ? "-" : ""}₹${Math.abs(v).toFixed(2)} lakh`;
+
+function bindPair(rId, nId, cb) {
+  const r = $(rId), n = $(nId);
+  r.addEventListener("input", () => { n.value = r.value; cb(); });
+  n.addEventListener("change", () => {
+    let v = parseFloat(n.value);
+    if (isNaN(v)) v = parseFloat(r.value);
+    v = Math.min(parseFloat(r.max), Math.max(parseFloat(r.min), v));
+    n.value = r.value = v; cb();
+  });
+}
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", "false"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
+    btn.setAttribute("aria-selected", "true");
+    $("p-" + btn.dataset.tab).classList.add("on");
+  });
+});
+
+// Mirror table init
+$("mirrorTbl").querySelector("tbody").innerHTML = TEN_MARKETS.map(m => {
+  const ratio = m.mirrorM / m.directM;
+  const tagCls = ratio < 0.6 ? "t-bad" : (ratio > 2.5 ? "t-warn" : "t-good");
+  return `<tr>
+    <td><strong>${m.name}</strong></td>
+    <td class="num">$${m.directM.toFixed(2)}M</td>
+    <td class="num">$${m.mirrorM.toFixed(2)}M</td>
+    <td class="num"><span class="tag ${tagCls}">${ratio.toFixed(1)}×</span></td>
+    <td class="num">${m.dUV}</td>
+    <td class="num">${m.mUV}</td>
+    <td>${m.diag}</td>
+  </tr>`;
+}).join("");
+
+// 10-Market explorer
+const expSel = $("expSel");
+TEN_MARKETS.forEach((m, i) => {
+  const o = document.createElement("option");
+  o.value = i; o.textContent = `${m.name} (2025 Imports: $${m.trend[4].toFixed(1)}M)`;
+  if (m.name === "Japan") o.selected = true;
+  expSel.appendChild(o);
+});
+function renderExplorer() {
+  const m = TEN_MARKETS[parseInt(expSel.value, 10) || 0];
+  $("expMeta").textContent = `Direct India Exports: $${m.directM.toFixed(2)}M | Mirror Imports from India: $${m.mirrorM.toFixed(2)}M | ${m.diag}`;
+  $("expSupTbl").querySelector("tbody").innerHTML = m.top.map(r => `
+    <tr class="${r[0].startsWith("India") ? "win" : ""}"><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>
+  `).join("");
+  const yrs = ["2021","2022","2023","2024","2025"];
+  const vals = m.trend;
+  const maxV = Math.max(...vals) * 1.12;
+  const pts = vals.map((v, i) => [48 + i * 92, 145 - (v / maxV) * 110]);
+  const poly = pts.map(p => p.join(",")).join(" ");
+  $("trendSvg").innerHTML = `
+    <line x1="40" y1="145" x2="435" y2="145" stroke="#16202e" stroke-width="1.5"/>
+    <polyline fill="none" stroke="#1b6b4c" stroke-width="3" points="${poly}"/>
+    ${pts.map((p, i) => `
+      <circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#c5532d"/>
+      <text x="${p[0]}" y="${p[1] - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#14243b">$${vals[i].toFixed(0)}M</text>
+      <text x="${p[0]}" y="162" text-anchor="middle" font-size="10" fill="#5a6575">${yrs[i]}</text>
+    `).join("")}
+  `;
+}
+expSel.addEventListener("change", renderExplorer);
+
+// Presets
+document.querySelectorAll("#presets .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#presets .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    btn.dataset.w.split(",").map(Number).forEach((v, i) => { $("w" + i).value = v; });
+    recalc();
+  });
+});
+["w0","w1","w2","w3","w4"].forEach(id => $(id).addEventListener("input", () => {
+  document.querySelectorAll("#presets .pill").forEach(b => b.classList.remove("active"));
+  recalc();
+}));
+
+// Step 6 market switcher
+let activeAccessMk = "jp";
+document.querySelectorAll("#mkBtns .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeAccessMk = btn.dataset.mk;
+    document.querySelectorAll("#mkBtns .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderAccess(activeAccessMk);
+  });
+});
+document.querySelectorAll(".rchk").forEach(c => c.addEventListener("change", updateReadiness));
+
+function updateReadiness() {
+  const chks = [...document.querySelectorAll(".rchk")];
+  const done = chks.filter(c => c.checked).length;
+  const pct = Math.round((done / chks.length) * 100);
+  $("readyTxt").textContent = `${pct}% (${done} / ${chks.length})`;
+  $("readyBar").style.width = pct + "%";
+  $("lReady").textContent = pct + "%";
+}
+
+function renderAccess(mkId) {
+  const m = MARKETS.find(x => x.id === mkId) || MARKETS[0];
+  $("accBox").innerHTML = `
+    <h3>${m.name} — MacMap 2026 Tariffs, Rivals &amp; Remedies</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Exporter</th><th class="num">MFN</th><th>Preferential</th><th>Trade Remedies</th></tr></thead>
+        <tbody>
+          <tr class="win"><td><strong>India (Your Plan)</strong></td><td class="num">${m.tariffIndia.mfn}</td><td><strong>${m.tariffIndia.pref}</strong></td><td>${m.tariffIndia.remedies}</td></tr>
+          ${m.rivals.map(r => `<tr><td>${r.name}</td><td class="num">${r.mfn}</td><td>${r.pref}</td><td>${r.rem}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:9px 0 5px;"><strong>Total NTMs:</strong> ${m.tariffIndia.ntms}</p>
+    <ul style="margin:0 0 8px; padding-left:18px; font-size:0.84rem;">${m.top3Ntms.map(t => `<li>${t}</li>`).join("")}</ul>
+    <div class="note">${m.routePlan}</div>
+  `;
+}
+
+function drawPriorityMatrix(grca, winnerId) {
+  // X = GRCA (0..4), Y = BRCA (0..7)
+  const xMap = g => 48 + Math.min(4, Math.max(0, g)) * 102;
+  const yMap = b => 195 - Math.min(6.8, Math.max(0, b)) * 25;
+  const gx1 = xMap(1), by1 = yMap(1);
+  const pts = MARKETS.map(m => ({
+    x: xMap(grca), y: yMap(m.brca), label: `${m.short} (${m.brca.toFixed(2)})`, win: m.id === winnerId, brca: m.brca
+  }));
+  // Spread x slightly for readability around grca
+  const offsets = [-18, 16, -24, 18, 2];
+  $("matrixSvg").innerHTML = `
+    <rect x="${gx1}" y="12" width="${475 - gx1}" height="${by1 - 12}" fill="#e3f2eb" opacity="0.55"/>
+    <rect x="${gx1}" y="${by1}" width="${475 - gx1}" height="${195 - by1}" fill="#fdf4df" opacity="0.75"/>
+    <line x1="48" y1="195" x2="475" y2="195" stroke="#16202e" stroke-width="1.5"/>
+    <line x1="48" y1="12" x2="48" y2="195" stroke="#16202e" stroke-width="1.5"/>
+    <line x1="${gx1}" y1="12" x2="${gx1}" y2="195" stroke="#5a6575" stroke-dasharray="4 4"/>
+    <line x1="48" y1="${by1}" x2="475" y2="${by1}" stroke="#5a6575" stroke-dasharray="4 4"/>
+    <text x="468" y="26" text-anchor="end" font-size="10" font-weight="800" fill="#1b6b4c">P2: Scale Up / Star (GRCA&gt;1, BRCA&gt;1)</text>
+    <text x="468" y="188" text-anchor="end" font-size="10" font-weight="800" fill="#8c5a00">P1: Untapped Gold (GRCA&gt;1, BRCA&lt;1)</text>
+    <text x="260" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#14243b">Global RCA = ${grca.toFixed(2)}</text>
+    <text x="15" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#14243b" transform="rotate(-90 15 105)">Bilateral RCA</text>
+    ${pts.map((p, i) => `
+      <circle cx="${p.x + offsets[i]}" cy="${p.y}" r="${p.win ? 7 : 5.5}" fill="${p.win ? "#c5532d" : "#14243b"}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x + offsets[i] + 9}" y="${p.y + 3}" font-size="10" font-weight="${p.win ? 800 : 600}" fill="${p.win ? "#c5532d" : "#14243b"}">${p.label}</text>
+    `).join("")}
+  `;
+}
+
+function drawBreakEvenChart(totalUnits, priceInr, varCost, fixedL, beUnits) {
+  const maxU = Math.max(totalUnits * 1.25, (isFinite(beUnits) ? beUnits * 1.3 : totalUnits * 1.25), 10000);
+  const maxRs = Math.max(maxU * priceInr, fixedL * 100000 + maxU * varCost) / 100000;
+  const x = u => 48 + (u / maxU) * 405;
+  const y = l => 155 - (l / maxRs) * 130;
+  const revEnd = (maxU * priceInr) / 100000;
+  const costEnd = fixedL + (maxU * varCost) / 100000;
+  const beValid = isFinite(beUnits) && beUnits <= maxU;
+  const beL = fixedL + (beUnits * varCost) / 100000;
+  const planRevL = (totalUnits * priceInr) / 100000;
+  $("beSvg").innerHTML = `
+    <line x1="48" y1="155" x2="455" y2="155" stroke="#16202e" stroke-width="1.5"/>
+    <line x1="48" y1="20" x2="48" y2="155" stroke="#16202e" stroke-width="1.5"/>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(maxU)}" y2="${y(revEnd)}" stroke="#1b6b4c" stroke-width="2.5"/>
+    <line x1="${x(0)}" y1="${y(fixedL)}" x2="${x(maxU)}" y2="${y(costEnd)}" stroke="#c5532d" stroke-width="2.5"/>
+    <line x1="${x(totalUnits)}" y1="20" x2="${x(totalUnits)}" y2="155" stroke="#355d93" stroke-dasharray="4 3"/>
+    <text x="${x(totalUnits)}" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#355d93">Plan (${fmtInt(totalUnits)})</text>
+    ${beValid ? `<circle cx="${x(beUnits)}" cy="${y(beL)}" r="5" fill="#14243b"/><text x="${x(beUnits)}" y="${y(beL) - 8}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14243b">BE: ${fmtInt(beUnits)}</text>` : ""}
+    <text x="452" y="${y(revEnd) + 4}" text-anchor="end" font-size="9.5" font-weight="700" fill="#1b6b4c">Revenue</text>
+    <text x="452" y="${y(costEnd) + 12}" text-anchor="end" font-size="9.5" font-weight="700" fill="#c5532d">Total Cost</text>
+    <text x="250" y="174" text-anchor="middle" font-size="9.5" fill="#5a6575">Annual Blouses Sold (Units) · Plan Rev ₹${planRevL.toFixed(1)}L</text>
+  `;
+}
+
+function recalc() {
+  const shP = parseFloat($("shPn").value) || 0;
+  const shW = parseFloat($("shWn").value) || 0.1;
+  const rca = shP / shW;
+  $("rcaSum").textContent = `${shP.toFixed(2)}% ÷ ${shW.toFixed(2)}%`;
+  $("rca").textContent = rca.toFixed(2);
+  $("rcaBand").textContent = rca >= 4 ? "Strong (>4 band)" : (rca >= 2 ? "Medium (2–4 band)" : (rca >= 1 ? "Weak (1–2 band)" : "No advantage (<1)"));
+
+  const rawW = [0,1,2,3,4].map(i => parseFloat($("w" + i).value));
+  const sumW = rawW.reduce((a,b) => a + b, 0) || 1;
+  const normW = rawW.map(v => v / sumW);
+  normW.forEach((w, i) => { $("w" + i + "v").textContent = Math.round(w * 100) + "%"; });
+
+  const ranked = MARKETS.map(m => ({ ...m, totalScore: m.scores.reduce((acc, s, i) => acc + s * normW[i], 0) }))
+    .sort((a,b) => b.totalScore - a.totalScore);
+  const winner = ranked[0];
+  $("winTitle").textContent = `Winner: ${winner.name} (${winner.totalScore.toFixed(2)} / 5.00)`;
+  $("bars").innerHTML = ranked.map((m, i) => `
+    <div class="bar-r"><span>${m.short}</span><div class="bar-t"><span class="bar-f ${i===0?"w":""}" style="width:${(m.totalScore/5)*100}%"></span></div><span class="num">${m.totalScore.toFixed(2)}</span></div>
+  `).join("");
+  $("ev").querySelector("tbody").innerHTML = ranked.map((m, i) => `
+    <tr class="${i===0?"win":""}">
+      <td><strong>${m.name}</strong></td><td class="num">$${m.importsM.toFixed(1)}M</td>
+      <td class="num">${m.growth5y>0?"+"+m.growth5y:m.growth5y}%</td><td class="num">${m.uvText}</td>
+      <td class="num">${m.indiaShare.toFixed(2)}%</td><td class="num">${m.supHhi.toFixed(3)}</td>
+      <td class="num">${m.brca.toFixed(2)}</td><td>${m.accessSummary}</td>
+      <td class="num">${m.scores.join("·")}</td><td class="num"><strong>${m.totalScore.toFixed(2)}</strong></td>
+    </tr>
+  `).join("");
+
+  drawPriorityMatrix(rca, winner.id);
+
+  const upw = parseFloat($("upwn").value) || 0;
+  const wks = parseFloat($("wksn").value) || 0;
+  const usd = parseFloat($("usdn").value) || 0;
+  const fx = parseFloat($("fx").value) || 85;
+  const fixedL = parseFloat($("fixedn").value) || 0;
+  $("mosTxt").textContent = `≈ ${(wks / 4.333).toFixed(1)} months`;
+
+  const totalUnits = upw * wks;
+  const tonnes = (totalUnits * 0.18) / 1000;
+  const revUSD = totalUnits * usd;
+  const revInrLakh = (revUSD * fx) / 100000;
+  $("volSum").textContent = `${fmtInt(totalUnits)} pcs`;
+  $("tonSum").textContent = `≈ ${tonnes.toFixed(1)} t (~${(tonnes/11).toFixed(1)}× 20' FCL eq.)`;
+  $("rev").textContent = fmtUSD(revUSD);
+  $("revInr").textContent = `≈ ₹${(revInrLakh/100).toFixed(2)} crore`;
+
+  const fobPerTon = (usd / 0.18) * 1000;
+  const priceMult = fobPerTon / winner.uvNum;
+
+  const revM = revUSD / 1e6;
+  const pctTotalMkt = (revM / winner.importsM) * 100;
+  const pctIndiaMkt = (revM / winner.indiaValM) * 100;
+  $("tdMktName").textContent = winner.name;
+  $("tdMktShort").textContent = winner.short;
+  $("tdImp").textContent = `$${winner.importsM.toFixed(2)} M`;
+  $("tdInd").textContent = `${winner.indiaShare.toFixed(2)}% ($${winner.indiaValM.toFixed(2)} M)`;
+  $("tdPlan").textContent = `$${revM.toFixed(3)} M`;
+  $("tdMktPct").textContent = `${pctTotalMkt.toFixed(2)}%`;
+  $("tdIndPct").textContent = `${pctIndiaMkt.toFixed(2)}%`;
+  $("tdShareLbl").textContent = `${pctIndiaMkt.toFixed(1)}%`;
+  $("shareBar").style.width = Math.min(100, pctIndiaMkt * 2) + "%";
+  $("shareTxt").textContent = pctIndiaMkt <= 10
+    ? `Realistic entry: ${pctIndiaMkt.toFixed(1)}% of India's ${winner.short} exports (${pctTotalMkt.toFixed(2)}% of total ${winner.short} imports) is achievable for one compliant Tiruppur unit.`
+    : `Ambitious scale (${pctIndiaMkt.toFixed(1)}% of India's ${winner.short} volume): split across two retail buyers or diversify with Germany/UK.`;
+
+  // Rough portfolio HHI illustration
+  const hhiDelta = winner.id === "us" ? "0.394 → 0.401 (Riskier)" : "0.394 → 0.382 (Diversified)";
+  $("hhiShift").textContent = hhiDelta;
+  $("lHhi").textContent = hhiDelta;
+
+  const varCost = [0,1,2,3,4].reduce((s, i) => s + (parseFloat($("c" + i + "n").value) || 0), 0);
+  const priceInr = usd * fx;
+  const margin = priceInr - varCost;
+  const totContribL = (totalUnits * margin) / 100000;
+  const baseProfitL = totContribL - fixedL;
+  const ros = revInrLakh > 0 ? (baseProfitL / revInrLakh) * 100 : 0;
+
+  $("marginLine").textContent = `₹${priceInr.toFixed(1)} − ₹${varCost.toFixed(0)} = ₹${margin.toFixed(1)}`;
+  let beUnits = Infinity;
+  if (margin > 0) {
+    beUnits = Math.ceil((fixedL * 100000) / margin);
+    $("be").textContent = `${fmtInt(beUnits)} pcs`;
+    $("bePct").textContent = `${(totalUnits>0?(beUnits/totalUnits)*100:0).toFixed(1)}% of plan`;
+    $("lBe").textContent = `${fmtInt(beUnits)} pcs`;
+  } else {
+    $("be").textContent = "Never (≤ 0)";
+    $("bePct").textContent = "Raise FOB or cut cost";
+    $("lBe").textContent = "Never";
+  }
+  $("baseProf").textContent = formatLakh2Safe(baseProfitL);
+  $("baseProf").className = "v " + (baseProfitL >= 0 ? "good" : "bad");
+  $("rosPct").textContent = `${ros.toFixed(1)}% net margin`;
+
+  drawBreakEvenChart(totalUnits, priceInr, varCost, fixedL, beUnits);
+
+  const scens = [
+    { u: totalUnits, m: margin },
+    { u: Math.round(totalUnits * 0.90), m: margin - 43 },
+    { u: Math.round(totalUnits * 0.75), m: margin - 50 }
+  ].map(s => ({ ...s, contrib: (s.u * s.m) / 100000, profit: (s.u * s.m) / 100000 - fixedL }));
+  $("stress").querySelector("tbody").innerHTML = `
+    <tr><td>Blouses sold (units)</td>${scens.map(s => `<td class="num">${fmtInt(s.u)}</td>`).join("")}</tr>
+    <tr><td>× Contribution margin / pc</td>${scens.map(s => `<td class="num">₹${s.m.toFixed(2)}</td>`).join("")}</tr>
+    <tr><td>= Total contribution</td>${scens.map(s => `<td class="num">${fmtLakh2(s.contrib)}</td>`).join("")}</tr>
+    <tr><td>− Annual fixed costs</td>${scens.map(() => `<td class="num">${fmtLakh2(fixedL)}</td>`).join("")}</tr>
+    <tr><td><strong>= Net Year 1 Profit</strong></td>${scens.map(s => `<td class="num"><strong style="color:${s.profit>=0?"var(--leaf)":"var(--bad)"}">${fmtLakh2(s.profit)}</strong></td>`).join("")}</tr>
+  `;
+  const worstProfitL = Math.min(...scens.map(s => s.profit));
+
+  $("lMkt").textContent = winner.name;
+  $("lCell").textContent = winner.prio;
+  $("lEdge").textContent = `${rca.toFixed(2)} · ${priceMult.toFixed(2)}×`;
+  $("lVol").textContent = `${fmtInt(totalUnits)} pcs`;
+  $("lRev").textContent = fmtUSD(revUSD);
+  $("lProf").textContent = fmtLakh(baseProfitL);
+  $("lProf").className = "val " + (baseProfitL >= 0 ? "good" : "bad");
+  $("lWorst").textContent = fmtLakh(worstProfitL);
+  $("lWorst").className = "val " + (worstProfitL >= 0 ? "good" : "bad");
+}
+
+function formatLakh2Safe(v) { return `${v < 0 ? "-" : ""}₹${Math.abs(v).toFixed(2)} L`; }
+
+bindPair("shP","shPn",recalc); bindPair("shW","shWn",recalc);
+bindPair("upw","upwn",recalc); bindPair("wks","wksn",recalc); bindPair("usd","usdn",recalc);
+bindPair("c0","c0n",recalc); bindPair("c1","c1n",recalc); bindPair("c2","c2n",recalc); bindPair("c3","c3n",recalc); bindPair("c4","c4n",recalc);
+bindPair("fixed","fixedn",recalc);
+$("fx").addEventListener("change", recalc); $("fx").addEventListener("input", recalc);
+
+$("reset").addEventListener("click", () => {
+  $("shP").value = $("shPn").value = DEFAULTS.shP;
+  $("shW").value = $("shWn").value = DEFAULTS.shW;
+  DEFAULTS.w.forEach((v, i) => { $("w" + i).value = v; });
+  document.querySelectorAll("#presets .pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+  $("upw").value = $("upwn").value = DEFAULTS.upw;
+  $("wks").value = $("wksn").value = DEFAULTS.wks;
+  $("usd").value = $("usdn").value = DEFAULTS.usd.toFixed(2);
+  DEFAULTS.c.forEach((v, i) => { $("c" + i).value = $("c" + i + "n").value = v; });
+  $("fx").value = DEFAULTS.fx.toFixed(1);
+  $("fixed").value = $("fixedn").value = DEFAULTS.fixed;
+  activeAccessMk = DEFAULTS.mk;
+  document.querySelectorAll("#mkBtns .pill").forEach(b => b.classList.toggle("active", b.dataset.mk === DEFAULTS.mk));
+  document.querySelectorAll(".rchk").forEach(c => { c.checked = false; });
+  renderAccess(activeAccessMk);
+  updateReadiness();
+  recalc();
+});
+
+renderExplorer();
+renderAccess(activeAccessMk);
+updateReadiness();
+recalc();
+</script>
+</body>
+</html>
